@@ -26,6 +26,13 @@ File: `BepInEx/config/rkmax.precisedrop.cfg`, section `General`.
 - `ShowEatRange`: draw the rings while the key is held. Default `true`.
 - `ShowRangeRadius`: only animals within this many metres get a ring. Default `30`.
 
+## For mod authors
+
+`PreciseDrop.DropApi` is public and uses only BCL types, so you can call it by reflection. Call it on the Unity main thread.
+
+- `string ArmAt(float x, float y, float z)`: the next drop by the local player lands exactly at that world point with no throw, without the key pressed. It disarms after that drop. Returns null on success, else the reason, for example `not_in_game` or `point is beyond MaxDistance (5 m)`. The distance is measured from the player's eyes, as for the key.
+- `void Disarm()`: cancels a pending `ArmAt`.
+
 ## Build
 
 ```
