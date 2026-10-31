@@ -8,13 +8,15 @@ If the crosshair point is farther than `MaxDistance`, you see a short message an
 
 ## Eat range rings
 
-While you hold the key, a ring is drawn on the ground around each nearby animal that eats dropped food. The ring radius is the distance at which the animal eats the item. A small white ring shows where a precise drop would land. Let go of the key and everything disappears.
+While you hold the key, a ring is drawn on the ground around each nearby animal that eats dropped food. The ring radius is the distance at which the animal eats the item. A small ring shows where a precise drop would land. Let go of the key and everything disappears.
 
 Ring colours:
 
 - Orange: tameable and hungry.
 - Green: tameable and fed.
 - Blue: not tameable (it eats, but has no hunger state).
+
+The small landing ring is green if a hungry animal that eats the item you are dragging would reach that point, and grey if none would. It stays white when you are not dragging an item, or when `ShowEatRange` is off.
 
 ## Config
 

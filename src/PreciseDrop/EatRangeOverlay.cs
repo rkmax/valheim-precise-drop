@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using HarmonyLib;
 using UnityEngine;
 
 namespace PreciseDrop;
@@ -17,6 +18,12 @@ internal class EatRangeOverlay : MonoBehaviour
     private static readonly Color Fed = new Color(0.2f, 1f, 0.3f, 1f);
     private static readonly Color NoTameable = new Color(0.3f, 0.8f, 1f, 1f);
     private static readonly Color MarkerColor = new Color(1f, 1f, 1f, 1f);
+    private static readonly Color MarkerEaten = new Color(0.2f, 1f, 0.3f, 1f);
+    private static readonly Color MarkerIgnored = new Color(0.55f, 0.55f, 0.55f, 1f);
+
+    // The item being dragged in the inventory; private in the game.
+    private static readonly AccessTools.FieldRef<InventoryGui, ItemDrop.ItemData> DragItem =
+        AccessTools.FieldRefAccess<InventoryGui, ItemDrop.ItemData>("m_dragItem");
 
     private class Ring
     {
@@ -123,9 +130,10 @@ internal class EatRangeOverlay : MonoBehaviour
             {
                 _marker = NewLine("PreciseDrop_Marker");
                 SetCircle(_marker, MarkerRadius);
-                _marker.startColor = MarkerColor;
-                _marker.endColor = MarkerColor;
             }
+            Color color = MarkerColorAt(target);
+            _marker.startColor = color;
+            _marker.endColor = color;
             _marker.transform.position = target + Vector3.up * 0.02f;
             _marker.gameObject.SetActive(true);
         }
@@ -133,6 +141,28 @@ internal class EatRangeOverlay : MonoBehaviour
         {
             _marker.gameObject.SetActive(false);
         }
+    }
+
+    // Green if a hungry animal that eats the dragged item would reach the point, grey if none,
+    // white while the item is unknown (nothing dragged) or the rings are off.
+    private Color MarkerColorAt(Vector3 point)
+    {
+        ItemDrop.ItemData item = InventoryGui.instance != null ? DragItem(InventoryGui.instance) : null;
+        if (item == null || !Plugin.ShowEatRange.Value)
+            return MarkerColor;
+
+        foreach (KeyValuePair<Character, Ring> pair in _rings)
+        {
+            Ring ring = pair.Value;
+            if (pair.Key == null || (ring.Tame != null && !ring.Tame.IsHungry()))
+                continue;
+            if (Utils.DistanceXZ(pair.Key.transform.position, point) > ring.Radius)
+                continue;
+            foreach (ItemDrop food in ring.Ai.m_consumeItems)
+                if (food != null && food.m_itemData.m_shared.m_name == item.m_shared.m_name)
+                    return MarkerEaten;
+        }
+        return MarkerIgnored;
     }
 
     private LineRenderer NewLine(string name)
