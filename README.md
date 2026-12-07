@@ -18,7 +18,12 @@ The small landing ring is green if a hungry animal that eats the item you are dr
 
 ## Install
 
-Only you need it, nothing on the server. Needs [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/). Put `PreciseDrop.dll` in `BepInEx/plugins`.
+Only you need it, nothing on the server. Needs [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/).
+
+Download `PreciseDrop-<version>.zip` from [Releases](../../releases), then:
+
+- **r2modman / Thunderstore Mod Manager:** Settings > Import local mod, pick the zip.
+- **Manual:** copy `plugins/PreciseDrop.dll` from the zip into `BepInEx/plugins` of your Valheim folder.
 
 ## Config
 

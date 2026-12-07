@@ -10,7 +10,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string Guid = "rkmax.precisedrop";
     public const string Name = "PreciseDrop";
-    public const string Version = "0.2.0";
+    public const string Version = "1.0.0";
 
     internal static ConfigEntry<KeyCode> Key;
     internal static ConfigEntry<float> MaxDistance;
