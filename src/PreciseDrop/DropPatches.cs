@@ -57,7 +57,7 @@ internal static class DropState
         }
         else
         {
-            player.Message(MessageHud.MessageType.Center, "Precise drop: nothing in range");
+            player.Message(MessageHud.MessageType.Center, Text.T("Precise drop: nothing in range", "Suelta precisa: nada al alcance"));
         }
     }
 
