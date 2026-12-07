@@ -52,3 +52,7 @@ dotnet build src/PreciseDrop -c Release -p:Deploy=true
 ```
 
 This copies the DLL to `BepInEx/plugins`.
+
+## Credits
+
+Original mod. Written from scratch against Valheim's own code; not based on or inspired by another mod.
