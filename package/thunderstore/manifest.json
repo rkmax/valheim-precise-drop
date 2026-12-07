@@ -1,0 +1,9 @@
+{
+  "name": "PreciseDrop",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/rkmax/valheim-precise-drop",
+  "description": "Hold a key while you drop an item and it lands right where your crosshair points, no throw. Good for feeding animals you want to tame.",
+  "dependencies": [
+    "denikson-BepInExPack_Valheim-5.4.2351"
+  ]
+}
