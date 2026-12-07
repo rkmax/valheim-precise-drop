@@ -48,6 +48,8 @@ File: `BepInEx/config/rkmax.precisedrop.cfg`, section `General`.
 dotnet build src/PreciseDrop -c Release -p:Deploy=true   # close the game first
 ```
 
+Valheim installed somewhere else: add `-p:ValheimDir=<path to Valheim>`. `scripts/package.sh` needs bash (Linux, macOS or WSL).
+
 ## More mods
 
 Part of [NO fun mods](https://rkmax.github.io/valheim-no-fun-mods/), the index of my Valheim mods: each one removes something the game makes you suffer.
