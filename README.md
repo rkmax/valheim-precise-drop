@@ -1,14 +1,12 @@
 # PreciseDrop
 
-A Valheim BepInEx mod. Hold a key while you drop an item and it lands exactly where your crosshair points.
+Hold `H` while you drop an item and it lands right where your crosshair points, no throw. Good for feeding animals you want to tame.
 
-The item stops there with no throw. Without the key, drops work as in vanilla.
-
-If the crosshair point is farther than `MaxDistance`, you see a short message and the drop is vanilla.
+Without the key, drops work as usual. The point must be within 5 m (`MaxDistance`); farther than that you get a short message and a normal drop.
 
 ## Eat range rings
 
-While you hold the key, a ring is drawn on the ground around each nearby animal that eats dropped food. The ring radius is the distance at which the animal eats the item. A small ring shows where a precise drop would land. Let go of the key and everything disappears.
+While you hold the key, each nearby animal that eats dropped food gets a ring on the ground: drop food inside it and the animal eats it. A small ring shows where your drop will land.
 
 Ring colours:
 
@@ -17,6 +15,10 @@ Ring colours:
 - Blue: not tameable (it eats, but has no hunger state).
 
 The small landing ring is green if a hungry animal that eats the item you are dragging would reach that point, and grey if none would. It stays white when you are not dragging an item, or when `ShowEatRange` is off.
+
+## Install
+
+Only you need it, nothing on the server. Needs [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/). Put `PreciseDrop.dll` in `BepInEx/plugins`.
 
 ## Config
 
@@ -37,22 +39,10 @@ File: `BepInEx/config/rkmax.precisedrop.cfg`, section `General`.
 
 ## Build
 
+```sh
+dotnet build src/PreciseDrop -c Release -p:Deploy=true   # close the game first
 ```
-dotnet build src/PreciseDrop -c Release
-```
-
-The DLL is `src/PreciseDrop/bin/Release/PreciseDrop.dll`.
-
-## Deploy
-
-Close the game, then:
-
-```
-dotnet build src/PreciseDrop -c Release -p:Deploy=true
-```
-
-This copies the DLL to `BepInEx/plugins`.
 
 ## Credits
 
-Original mod. Written from scratch against Valheim's own code; not based on or inspired by another mod.
+Original mod: made from scratch, not based on or inspired by any other mod.
