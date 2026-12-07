@@ -46,3 +46,7 @@ dotnet build src/PreciseDrop -c Release -p:Deploy=true   # close the game first
 ## Credits
 
 Original mod: made from scratch, not based on or inspired by any other mod.
+
+## License
+
+[MIT](LICENSE)
